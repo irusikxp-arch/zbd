@@ -3,165 +3,305 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>🛡️ Інтерактивний тест: Булінг</title>
+  <title>🌿 Рефлексія: Здоров'я, безпека та добробут</title>
   <style>
     :root {
-      --primary: #4361ee;
-      --success: #2ec4b6;
-      --danger: #e63946;
-      --bg: #f4f7fa;
-      --card: #ffffff;
-      --text: #2b2d42;
-      --gray: #6c757d;
-      --highlight: #e9ecef;
+      --teal: #06b6d4;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --purple: #8b5cf6;
+      --bg-gradient: linear-gradient(135deg, #e0f2fe 0%, #ecfdf5 50%, #fef3c7 100%);
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --text: #0f172a;
+      --muted: #475569;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.15);
+      --focus-ring: 0 0 0 3px rgba(6, 182, 212, 0.3);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; }
-    .container { background: var(--card); border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.08); max-width: 720px; width: 100%; padding: 32px; position: relative; overflow: hidden; }
-    .hidden { display: none !important; }
-    h1, h2 { margin-bottom: 16px; color: var(--primary); font-weight: 700; }
-    p { margin-bottom: 18px; color: #4a5568; }
-    .progress { background: var(--highlight); border-radius: 12px; height: 8px; margin: 24px 0 12px; }
-    .progress-bar { background: var(--primary); height: 100%; border-radius: 12px; width: 0%; transition: width 0.4s ease; }
-    .options { display: flex; flex-direction: column; gap: 12px; margin: 20px 0; }
-    .option-btn { background: #f8f9fa; border: 2px solid transparent; padding: 16px; border-radius: 12px; cursor: pointer; text-align: left; font-size: 16px; transition: all 0.2s ease; line-height: 1.4; }
-    .option-btn:hover:not(:disabled) { background: #e9ecef; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
-    .option-btn.correct { background: #d4edda; border-color: var(--success); color: #155724; }
-    .option-btn.wrong { background: #f8d7da; border-color: var(--danger); color: #721c24; }
-    .option-btn:disabled { cursor: default; opacity: 0.85; }
-    .btn { background: var(--primary); color: white; border: none; padding: 14px 28px; border-radius: 10px; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 16px; transition: background 0.2s; width: 100%; }
-    .btn:hover { background: #3a56d4; }
-    .feedback { background: #f1f5f9; padding: 16px; border-radius: 10px; margin: 16px 0; border-left: 4px solid var(--primary); font-size: 15px; }
-    .contacts { background: #fff8e1; padding: 16px; border-radius: 10px; margin-top: 20px; font-size: 14px; border: 1px solid #ffe082; }
-    .contacts a { color: var(--primary); text-decoration: none; font-weight: 600; }
-    .contacts a:hover { text-decoration: underline; }
-    .status { font-weight: 600; margin-bottom: 8px; font-size: 18px; }
-    .fade-in { animation: fadeIn 0.4s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-    @media (max-width: 520px) { .container { padding: 20px; } .option-btn { padding: 14px; font-size: 15px; } .btn { padding: 12px; } }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 20px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .container {
+      width: 100%;
+      max-width: 660px;
+      background: var(--card-bg);
+      backdrop-filter: blur(8px);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 32px 28px;
+      position: relative;
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+    header { text-align: center; margin-bottom: 24px; position: relative; }
+    h1 { 
+      font-size: 1.6rem; 
+      margin-bottom: 6px; 
+      background: linear-gradient(135deg, var(--teal), var(--green), var(--amber));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 800;
+    }
+    .subtitle { color: var(--muted); font-size: 0.95rem; }
+    
+    .progress-bar {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      margin: 18px 0 28px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--green), var(--teal), var(--purple));
+      width: 0%;
+      transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: 99px;
+    }
+
+    .step { display: none; animation: fade 0.35s ease; }
+    .step.active { display: block; }
+    @keyframes fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    
+    .step-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #f1f5f9; padding: 6px 10px; border-radius: 20px;
+      font-size: 0.85rem; color: var(--muted); margin-bottom: 12px;
+    }
+    .step-badge span { font-size: 1.1rem; }
+    
+    label, .question { font-weight: 600; margin-bottom: 12px; display: block; font-size: 1.05rem; }
+    
+    .input-group { margin-bottom: 20px; }
+    input[type="range"] { 
+      width: 100%; height: 8px; border-radius: 4px; 
+      background: #cbd5e1; outline: none; cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal), var(--green));
+      box-shadow: 0 2px 6px rgba(6,182,212,0.4); border: 2px solid #fff;
+      cursor: pointer; transition: transform 0.2s;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.15); }
+    .range-labels { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.85rem; margin-top: 6px; }
+    
+    textarea {
+      width: 100%; min-height: 90px; padding: 14px;
+      border: 2px solid #cbd5e1; border-radius: 12px;
+      font-family: inherit; font-size: 1rem; resize: vertical;
+      transition: border 0.2s, box-shadow 0.2s;
+      background: #fafbfc;
+    }
+    textarea:focus { outline: none; border-color: var(--teal); box-shadow: var(--focus-ring); background: #fff; }
+    textarea::placeholder { color: #94a3b8; }
+
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .option-btn {
+      padding: 14px 16px;
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 12px;
+      cursor: pointer;
+      text-align: left;
+      font-size: 0.95rem;
+      transition: all 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .option-btn:hover { border-color: var(--teal); background: #ecfeff; transform: translateY(-2px); }
+    .option-btn.selected { 
+      background: linear-gradient(135deg, #ecfeff, #f0fdf4); 
+      border-color: var(--green); 
+      color: #064e3b; 
+      font-weight: 600; 
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
+    }
+    .option-btn.selected::after {
+      content: "✓"; position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+      color: var(--green); font-weight: bold; font-size: 1.2rem;
+    }
+
+    .nav { display: flex; justify-content: space-between; margin-top: 28px; gap: 12px; }
+    button {
+      padding: 13px 22px; border: none; border-radius: 10px;
+      font-weight: 600; cursor: pointer; font-size: 1rem;
+      transition: all 0.25s;
+    }
+    #prev-btn { background: #f1f5f9; color: var(--text); }
+    #prev-btn:hover:not(:disabled) { background: #e2e8f0; }
+    #prev-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    #next-btn { 
+      background: linear-gradient(135deg, var(--teal), var(--purple)); 
+      color: #fff; 
+      box-shadow: 0 4px 14px rgba(139, 92, 246, 0.3);
+    }
+    #next-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(139, 92, 246, 0.4); }
+    #next-btn:active { transform: translateY(0); }
+
+    .summary {
+      background: linear-gradient(135deg, #f0fdf4, #ecfeff);
+      padding: 20px; border-radius: 14px; margin-top: 18px;
+      white-space: pre-line; border-left: 5px solid var(--green);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.1);
+      color: #064e3b;
+    }
+    .actions { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+    .btn-action {
+      padding: 11px 16px; background: #fff; border: 2px solid #cbd5e1;
+      border-radius: 8px; cursor: pointer; font-weight: 500; transition: all 0.2s;
+    }
+    .btn-action:hover { border-color: var(--teal); background: #f0f9ff; transform: translateY(-1px); }
+
+    .disclaimer { font-size: 0.8rem; color: var(--muted); margin-top: 14px; text-align: center; }
+    
+    @media print {
+      body { background: #fff; padding: 0; }
+      .container { box-shadow: none; max-width: 100%; border: none; }
+      .nav, .actions, .progress-bar { display: none !important; }
+      .step { display: block !important; page-break-inside: avoid; margin-bottom: 24px; }
+      .step-badge { background: #f8fafc; border: 1px dashed #cbd5e1; }
+      textarea, .summary { border: 1px solid #000; background: #fff; }
+    }
   </style>
 </head>
 <body>
-  <div class="container fade-in">
-    <!-- СТАРТ -->
-    <div id="start-screen">
-      <h1>🛡️ Булінг: розпізнай, зупини, захисти</h1>
-      <p>Цей тест допоможе тобі краще зрозуміти, що таке булінг, як його розпізнати та як правильно діяти. Відповідай щиро — тут немає «поганих» відповідей, лише досвід.</p>
-      <p style="font-size:14px; color:var(--gray);">⏱️ Час: 5–7 хвилин | 📱 Працює на будь-якому пристрої</p>
-      <button class="btn" onclick="startQuiz()">Почати тест</button>
-    </div>
+  <div class="container">
+    <header>
+      <h1>🌿 Рефлексія уроку</h1>
+      <p class="subtitle">Здоров'я, безпека та добробут</p>
+    </header>
 
-    <!-- ПИТАННЯ -->
-    <div id="quiz-screen" class="hidden">
-      <div class="progress"><div class="progress-bar" id="progress-bar"></div></div>
-      <h2 id="question-text"></h2>
-      <div class="options" id="options-container"></div>
-    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
 
-    <!-- КОМЕНТАР ПІСЛЯ ВІДПОВІДІ -->
-    <div id="feedback-screen" class="hidden">
-      <div class="status" id="feedback-status"></div>
-      <div class="feedback" id="feedback-text"></div>
-      <button class="btn" onclick="nextQuestion()">Далі</button>
-    </div>
-
-    <!-- РЕЗУЛЬТАТИ -->
-    <div id="results-screen" class="hidden">
-      <h2>🎉 Тест завершено!</h2>
-      <p id="score-text" style="font-size:18px; font-weight:600;"></p>
-      <div class="feedback" id="result-message"></div>
-      <div class="contacts">
-        <strong>🆘 Якщо ти або хтось із твоїх знайомих потребує допомоги:</strong><br><br>
-        📞 <a href="tel:116111">116 111</a> — Національна дитяча «гаряча лінія»<br>
-        📞 <a href="tel:0800500225">0 800 500 225</a> / <a href="tel:7333">7333</a> — Ла Страда-Україна<br>
-        🌐 <a href="tel:112">112</a> — Єдиний номер екстреної допомоги<br><br>
-        <em>Дзвінки безкоштовні, анонімні та цілодобові.</em>
+    <div id="steps">
+      <!-- Step 1 -->
+      <div class="step active" data-step="0">
+        <div class="step-badge"><span>🌤️</span> Крок 1 з 4</div>
+        <p class="question">Як ти почуваєшся зараз? (енергія, настрій, самопочуття)</p>
+        <div class="input-group">
+          <input type="range" id="energy" min="1" max="10" value="5">
+          <div class="range-labels"><span>Втомлений/на 😴</span><span>Повний/на сил 💪</span></div>
+        </div>
       </div>
-      <button class="btn" onclick="restartQuiz()">Пройти ще раз</button>
+
+      <!-- Step 2 -->
+      <div class="step" data-step="1">
+        <div class="step-badge"><span>📖</span> Крок 2 з 4</div>
+        <p class="question">Що найбільше запам'яталося тобі з уроку?</p>
+        <textarea id="memory" placeholder="Наприклад: як правильно діяти під час тривоги, принципи здорового сну, як розпізнати стрес..."></textarea>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="step" data-step="2">
+        <div class="step-badge"><span>🔗</span> Крок 3 з 4</div>
+        <p class="question">Наскільки ця тема стосується твого повсякденного життя?</p>
+        <div class="options" id="relevance">
+          <button class="option-btn" data-value="Дуже близько – вже використовую ці знання">🟢 Дуже близько – вже використовую ці знання</button>
+          <button class="option-btn" data-value="Частково – щось корисне, але треба практикувати">🟡 Частково – щось корисне, але треба практикувати</button>
+          <button class="option-btn" data-value="Поки не зовсім зрозуміло, як застосувати">🔴 Поки не зовсім зрозуміло, як застосувати</button>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="step" data-step="3">
+        <div class="step-badge"><span>🎯</span> Крок 4 з 4</div>
+        <p class="question">Яку ОДНУ зміну щодо здоров'я чи безпеки ти готовий/а впровадити вже цього тижня?</p>
+        <textarea id="commitment" placeholder="Наприклад: лягати спати до 23:00, перевіряти вміст аптечки, робити 10-хв перерви від екранів..."></textarea>
+      </div>
+
+      <!-- Step 5 -->
+      <div class="step summary-step" data-step="4">
+        <div class="step-badge"><span>✨</span> Підсумок</div>
+        <p class="question">Твоя рефлексія готова!</p>
+        <div class="summary" id="summary-text"></div>
+        <div class="actions">
+          <button class="btn-action" onclick="window.print()">🖨️ Роздрукувати / PDF</button>
+          <button class="btn-action" onclick="copySummary()">📋 Скопіювати текст</button>
+          <button class="btn-action" onclick="resetForm()">🔄 Пройти знову</button>
+        </div>
+      </div>
     </div>
+
+    <div class="nav" id="nav">
+      <button id="prev-btn">← Назад</button>
+      <button id="next-btn">Далі →</button>
+    </div>
+    <p class="disclaimer">🔒 Дані залишаються лише у твоєму браузері. Нікуди не відправляються.</p>
   </div>
 
   <script>
-    const quizData = [
-      { q: "Як відрізнити булінг від звичайної сварки?", options: ["А) Булінг — це систематичне навмисне ображання того, хто не може себе захистити", "Б) Це просто конфлікт рівних, де обидві сторони сперечаються", "В) Це жарт, якщо кривдник каже «я просто пожартував»"], correct: 0, explanation: "✅ Правильно! Головні ознаки булінгу — систематичність, навмисність та нерівність сил. Жарт має бути смішним для всіх, а не лише для кривдника." },
-      { q: "Ти побачив(ла) в шкільному чаті принизливе фото однокласника. Що робити?", options: ["А) Поставити лайк або коментар, щоб не бути «білою вороною»", "Б) Не втручатися, щоб самому не стати мішенню", "В) Не підтримувати травлю, поскаржитися модератору/дорослому, написати підтримку жертві в особисті"], correct: 2, explanation: "✅ Правильно! У кіберпросторі важливо не множити шкоду. Скарга адміністратору та підтримка жертви — найефективніша та найбезпечніша тактика." },
-      { q: "Чому мовчання свідків часто зашкоджує жертві булінгу?", options: ["А) Мовчання не впливає на ситуацію, головне — не втручатися", "Б) Мовчання сприймається кривдником як дозвіл продовжувати, а жертва відчуває себе ще самотнішою", "В) Свідки мовчать, тому що хочуть захистити жертву від зайвої уваги"], correct: 1, explanation: "✅ Правильно! Булінг живиться безкарністю. Навіть один голос підтримки або повідомлення дорослому змінює баланс і руйнує «мовчазну згоду»." },
-      { q: "Друг каже: «Мене постійно чіпають, я не хочу йти до школи». Що сказати?", options: ["А) «Не звертай уваги, саме пройде» або «Сам винен»", "Б) «Розкажи детальніше. Я з тобою. Давай разом подумаємо, кому довірити цю ситуацію»", "В) «Ой, у мене те саме, давай краще пограємо»"], correct: 1, explanation: "✅ Правильно! Найважливіше — почути, що віриш і підтримуєш. Не знецінюй біль. Пропонуй конкретну допомогу та разом зверніться до дорослого." },
-      { q: "До кого БЕЗПЕЧНО звернутися, якщо ти став жертвою булінгу?", options: ["А) Тільки до поліції, інші не допоможуть", "Б) До будь-якого дорослого, якому довіряєш: батьків, вчителя, шкільного психолога", "В) Ні до кого не звертатися, бо «ябід» не люблять, краще терпіти"], correct: 1, explanation: "✅ Правильно! Звертатися по допомогу — це прояв сили. Дорослі мають ресурси та повноваження зупинити насильство. Терпіти — ніколи не вихід." }
-    ];
+    let currentStep = 0;
+    const steps = document.querySelectorAll('.step');
+    const progress = document.getElementById('progress');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const nav = document.getElementById('nav');
+    const answers = {};
 
-    let current = 0, score = 0;
-    const $ = id => document.getElementById(id);
-
-    function startQuiz() {
-      current = 0; score = 0;
-      $('start-screen').classList.add('hidden');
-      $('results-screen').classList.add('hidden');
-      $('quiz-screen').classList.remove('hidden');
-      $('quiz-screen').classList.add('fade-in');
-      showQuestion();
+    function updateUI() {
+      steps.forEach((s, i) => s.classList.toggle('active', i === currentStep));
+      progress.style.width = `${((currentStep) / (steps.length - 1)) * 100}%`;
+      prevBtn.disabled = currentStep === 0;
+      nextBtn.textContent = currentStep === steps.length - 2 ? 'Завершити ✅' : 'Далі →';
+      nav.style.display = currentStep === steps.length - 1 ? 'none' : 'flex';
+      if (currentStep === steps.length - 1) generateSummary();
     }
 
-    function showQuestion() {
-      const data = quizData[current];
-      $('question-text').textContent = `Питання ${current + 1}/${quizData.length}: ${data.q}`;
-      $('progress-bar').style.width = `${((current) / quizData.length) * 100}%`;
-      const opts = $('options-container');
-      opts.innerHTML = '';
-      data.options.forEach((opt, i) => {
-        const btn = document.createElement('button');
-        btn.className = 'option-btn';
-        btn.textContent = opt;
-        btn.onclick = () => selectAnswer(i);
-        opts.appendChild(btn);
+    prevBtn.addEventListener('click', () => { if (currentStep > 0) { currentStep--; updateUI(); } });
+    nextBtn.addEventListener('click', () => {
+      if (currentStep < steps.length - 1) { currentStep++; updateUI(); }
+    });
+
+    document.addEventListener('input', (e) => {
+      if (e.target.type === 'range') answers[e.target.id] = e.target.value;
+      if (e.target.tagName === 'TEXTAREA') answers[e.target.id] = e.target.value;
+    });
+
+    document.querySelectorAll('.option-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const parent = btn.parentElement;
+        parent.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        answers[parent.id] = btn.dataset.value;
       });
+    });
+
+    function generateSummary() {
+      const summaryEl = document.getElementById('summary-text');
+      const lines = [
+        `🌡️ Рівень енергії: ${answers.energy || '5'}/10`,
+        `📚 Що запам'яталося: ${answers.memory || '—'}`,
+        `🔗 Зв'язок із життям: ${answers.relevance || '—'}`,
+        `🎯 Особистий крок: ${answers.commitment || '—'}`,
+        `📅 Дата: ${new Date().toLocaleDateString('uk-UA')}`
+      ];
+      summaryEl.textContent = lines.join('\n\n');
     }
 
-    function selectAnswer(index) {
-      const data = quizData[current];
-      const buttons = document.querySelectorAll('.option-btn');
-      buttons.forEach((btn, i) => {
-        btn.disabled = true;
-        if (i === data.correct) btn.classList.add('correct');
-        else if (i === index) btn.classList.add('wrong');
-      });
-      if (index === data.correct) score++;
-      setTimeout(() => {
-        $('quiz-screen').classList.add('hidden');
-        $('feedback-screen').classList.remove('hidden');
-        $('feedback-screen').classList.add('fade-in');
-        $('feedback-status').textContent = index === data.correct ? '🟢 Чудово!' : '🔴 Не зовсім так, але це нормально!';
-        $('feedback-text').textContent = data.explanation;
-      }, 600);
-    }
+    window.copySummary = () => {
+      const text = document.getElementById('summary-text').textContent;
+      navigator.clipboard.writeText(text).then(() => alert('✅ Скопійовано у буфер обміну!'));
+    };
 
-    function nextQuestion() {
-      current++;
-      if (current < quizData.length) {
-        $('feedback-screen').classList.add('hidden');
-        $('quiz-screen').classList.remove('hidden');
-        showQuestion();
-      } else {
-        showResults();
-      }
-    }
+    window.resetForm = () => {
+      document.querySelectorAll('input, textarea').forEach(i => i.value = '');
+      document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+      for (let key in answers) delete answers[key];
+      currentStep = 0;
+      updateUI();
+    };
 
-    function showResults() {
-      $('feedback-screen').classList.add('hidden');
-      $('results-screen').classList.remove('hidden');
-      $('results-screen').classList.add('fade-in');
-      $('progress-bar').style.width = '100%';
-      let msg = '';
-      if (score === 5) msg = '🌟 «Експерт з безпеки». Ти чудово розумієш механізми булінгу та знаєш, як захистити себе й інших. Дякуємо за відповідальність!';
-      else if (score >= 3) msg = '💡 «Уважний спостерігач». У тебе є гарне розуміння проблеми. Рекомендуємо повторити стратегії протидії кібербулінгу та роль свідка.';
-      else msg = '🤝 «Потребує підтримки». Булінг — складна тема, і це нормально не знати всього одразу. Поговори з шкільним психологом або вчителем — ми завжди поруч.';
-      $('score-text').textContent = `Твій результат: ${score} з ${quizData.length} правильних відповідей.`;
-      $('result-message').textContent = msg;
-    }
-
-    function restartQuiz() {
-      startQuiz();
-    }
+    updateUI();
   </script>
 </body>
 </html>
