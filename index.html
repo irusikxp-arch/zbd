@@ -3,305 +3,356 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>🌿 Рефлексія: Здоров'я, безпека та добробут</title>
+  <title>Рефлексія після уроку 🎨</title>
   <style>
     :root {
-      --teal: #06b6d4;
-      --green: #10b981;
-      --amber: #f59e0b;
-      --purple: #8b5cf6;
-      --bg-gradient: linear-gradient(135deg, #e0f2fe 0%, #ecfdf5 50%, #fef3c7 100%);
-      --card-bg: rgba(255, 255, 255, 0.92);
-      --text: #0f172a;
-      --muted: #475569;
-      --radius: 16px;
-      --shadow: 0 10px 30px rgba(15, 23, 42, 0.15);
-      --focus-ring: 0 0 0 3px rgba(6, 182, 212, 0.3);
+      --bg: #f4f7f6;
+      --green: #22c55e;
+      --yellow: #eab308;
+      --red: #ef4444;
+      --text: #111827;
+      --card: #ffffff;
+      --accent: #6366f1;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; }
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: var(--bg-gradient);
+      margin: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.55;
       padding: 20px;
       min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 20px 20px;
     }
     .container {
-      width: 100%;
-      max-width: 660px;
-      background: var(--card-bg);
-      backdrop-filter: blur(8px);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 32px 28px;
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.08);
       position: relative;
-      border: 1px solid rgba(255,255,255,0.6);
+      overflow: hidden;
     }
-    header { text-align: center; margin-bottom: 24px; position: relative; }
-    h1 { 
-      font-size: 1.6rem; 
-      margin-bottom: 6px; 
-      background: linear-gradient(135deg, var(--teal), var(--green), var(--amber));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+    .decor { position: absolute; font-size: 2.5rem; opacity: 0.15; pointer-events: none; }
+    .d1 { top: 20px; right: 30px; transform: rotate(12deg); }
+    .d2 { bottom: 40px; left: 20px; transform: rotate(-8deg); }
+    .d3 { top: 50%; right: 10px; transform: rotate(24deg); }
+
+    header {
+      text-align: center;
+      font-size: 2rem;
       font-weight: 800;
-    }
-    .subtitle { color: var(--muted); font-size: 0.95rem; }
-    
-    .progress-bar {
-      height: 8px;
-      background: #e2e8f0;
-      border-radius: 99px;
-      margin: 18px 0 28px;
-      overflow: hidden;
-    }
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--green), var(--teal), var(--purple));
-      width: 0%;
-      transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-      border-radius: 99px;
+      margin-bottom: 24px;
+      background: linear-gradient(135deg, var(--green), var(--yellow), var(--red));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
 
-    .step { display: none; animation: fade 0.35s ease; }
-    .step.active { display: block; }
-    @keyframes fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-    
-    .step-badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: #f1f5f9; padding: 6px 10px; border-radius: 20px;
-      font-size: 0.85rem; color: var(--muted); margin-bottom: 12px;
-    }
-    .step-badge span { font-size: 1.1rem; }
-    
-    label, .question { font-weight: 600; margin-bottom: 12px; display: block; font-size: 1.05rem; }
-    
-    .input-group { margin-bottom: 20px; }
-    input[type="range"] { 
-      width: 100%; height: 8px; border-radius: 4px; 
-      background: #cbd5e1; outline: none; cursor: pointer;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%;
-      background: linear-gradient(135deg, var(--teal), var(--green));
-      box-shadow: 0 2px 6px rgba(6,182,212,0.4); border: 2px solid #fff;
-      cursor: pointer; transition: transform 0.2s;
-    }
-    input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.15); }
-    .range-labels { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.85rem; margin-top: 6px; }
-    
-    textarea {
-      width: 100%; min-height: 90px; padding: 14px;
-      border: 2px solid #cbd5e1; border-radius: 12px;
-      font-family: inherit; font-size: 1rem; resize: vertical;
-      transition: border 0.2s, box-shadow 0.2s;
-      background: #fafbfc;
-    }
-    textarea:focus { outline: none; border-color: var(--teal); box-shadow: var(--focus-ring); background: #fff; }
-    textarea::placeholder { color: #94a3b8; }
-
-    .options { display: flex; flex-direction: column; gap: 10px; }
-    .option-btn {
-      padding: 14px 16px;
-      border: 2px solid #e2e8f0;
+    /* Canvas & Tools */
+    .mood-section { text-align: center; margin-bottom: 28px; }
+    .mood-section h3 { margin: 0 0 10px; font-size: 1.2rem; color: #4b5563; }
+    #moodCanvas {
+      border: 3px dashed #cbd5e1;
+      border-radius: 16px;
       background: #f8fafc;
+      cursor: crosshair;
+      width: 100%;
+      max-width: 520px;
+      height: 220px;
+      touch-action: none;
+      display: block;
+      margin: 0 auto;
+    }
+    .canvas-tools {
+      margin-top: 16px;
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .color-picker {
+      display: flex; align-items: center; gap: 8px;
+      font-weight: 600; color: #4b5563;
+      background: #f1f5f9; padding: 8px 12px;
       border-radius: 12px;
-      cursor: pointer;
-      text-align: left;
-      font-size: 0.95rem;
-      transition: all 0.25s;
+    }
+    .color-swatch {
+      width: 28px; height: 28px; border-radius: 50%;
+      border: 3px solid transparent; cursor: pointer;
+      padding: 0; transition: transform 0.15s, border-color 0.15s;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    }
+    .color-swatch:hover { transform: scale(1.2); }
+    .color-swatch.active { border-color: #111827; transform: scale(1.2); box-shadow: 0 0 0 3px rgba(0,0,0,0.1); }
+
+    button.action-btn {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: white; border: none; padding: 10px 16px;
+      border-radius: 10px; cursor: pointer;
+      font-weight: 600; font-size: 0.95rem;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    button.action-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(99,102,241,0.3); }
+    button.secondary { background: #e2e8f0; color: #334155; }
+    button.secondary:hover { box-shadow: 0 6px 14px rgba(0,0,0,0.08); }
+
+    /* Self Assessment */
+    .self-assessment {
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 20px;
+      margin: 24px 0;
+      text-align: center;
+      border: 2px solid #e2e8f0;
+    }
+    .self-assessment h3 { margin: 0 0 12px; color: #334155; }
+    .score-grid {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      justify-content: center; margin-bottom: 16px;
+    }
+    .score-btn {
+      width: 44px; height: 44px;
+      border: 2px solid #cbd5e1; background: #ffffff;
+      border-radius: 10px; font-weight: 700; font-size: 1.1rem;
+      color: #475569; cursor: pointer; user-select: none;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .score-btn:hover { transform: scale(1.1); border-color: var(--accent); }
+    .score-btn.active {
+      background: var(--accent); color: #fff; border-color: var(--accent);
+      transform: scale(1.15); box-shadow: 0 4px 12px rgba(99,102,241,0.4);
+    }
+    .score-display {
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      margin-top: 8px;
+    }
+    .score-badge {
+      width: 52px; height: 52px; line-height: 52px;
+      border-radius: 50%; background: #e2e8f0; color: #64748b;
+      font-size: 1.4rem; font-weight: 800; text-align: center;
+      transition: all 0.3s;
+    }
+    .score-badge.low { background: #fee2e2; color: #dc2626; }
+    .score-badge.mid { background: #fef9c3; color: #ca8a04; }
+    .score-badge.high { background: #dcfce7; color: #16a34a; }
+    .score-text { font-size: 1.05rem; color: #64748b; font-weight: 500; }
+
+    /* Reflection Grid */
+    .reflection-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+      border-top: 6px solid;
       position: relative;
-      overflow: hidden;
+      transition: transform 0.2s;
     }
-    .option-btn:hover { border-color: var(--teal); background: #ecfeff; transform: translateY(-2px); }
-    .option-btn.selected { 
-      background: linear-gradient(135deg, #ecfeff, #f0fdf4); 
-      border-color: var(--green); 
-      color: #064e3b; 
-      font-weight: 600; 
-      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
-    }
-    .option-btn.selected::after {
-      content: "✓"; position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
-      color: var(--green); font-weight: bold; font-size: 1.2rem;
-    }
+    .card:hover { transform: translateY(-3px); }
+    .card.green { border-color: var(--green); }
+    .card.yellow { border-color: var(--yellow); }
+    .card.red { border-color: var(--red); }
 
-    .nav { display: flex; justify-content: space-between; margin-top: 28px; gap: 12px; }
-    button {
-      padding: 13px 22px; border: none; border-radius: 10px;
-      font-weight: 600; cursor: pointer; font-size: 1rem;
-      transition: all 0.25s;
+    .card-icon {
+      position: absolute; top: 16px; right: 16px;
+      font-size: 1.4rem; background: #f1f5f9;
+      width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 50%;
     }
-    #prev-btn { background: #f1f5f9; color: var(--text); }
-    #prev-btn:hover:not(:disabled) { background: #e2e8f0; }
-    #prev-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    #next-btn { 
-      background: linear-gradient(135deg, var(--teal), var(--purple)); 
-      color: #fff; 
-      box-shadow: 0 4px 14px rgba(139, 92, 246, 0.3);
+    h2 { margin: 0 0 8px; font-size: 1.25rem; }
+    textarea {
+      width: 100%; min-height: 130px;
+      border: 2px solid #e2e8f0; border-radius: 12px;
+      padding: 12px; font-size: 1rem; resize: vertical;
+      background: #f8fafc; transition: border-color 0.2s;
+      font-family: inherit;
     }
-    #next-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(139, 92, 246, 0.4); }
-    #next-btn:active { transform: translateY(0); }
+    textarea:focus { outline: none; border-color: var(--accent); }
 
-    .summary {
-      background: linear-gradient(135deg, #f0fdf4, #ecfeff);
-      padding: 20px; border-radius: 14px; margin-top: 18px;
-      white-space: pre-line; border-left: 5px solid var(--green);
-      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.1);
-      color: #064e3b;
-    }
-    .actions { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
-    .btn-action {
-      padding: 11px 16px; background: #fff; border: 2px solid #cbd5e1;
-      border-radius: 8px; cursor: pointer; font-weight: 500; transition: all 0.2s;
-    }
-    .btn-action:hover { border-color: var(--teal); background: #f0f9ff; transform: translateY(-1px); }
+    footer { text-align: center; margin-top: 24px; color: #64748b; font-size: 0.85rem; }
 
-    .disclaimer { font-size: 0.8rem; color: var(--muted); margin-top: 14px; text-align: center; }
-    
     @media print {
-      body { background: #fff; padding: 0; }
-      .container { box-shadow: none; max-width: 100%; border: none; }
-      .nav, .actions, .progress-bar { display: none !important; }
-      .step { display: block !important; page-break-inside: avoid; margin-bottom: 24px; }
-      .step-badge { background: #f8fafc; border: 1px dashed #cbd5e1; }
-      textarea, .summary { border: 1px solid #000; background: #fff; }
+      body { background: white; padding: 0; }
+      .container { box-shadow: none; padding: 20px; }
+      .canvas-tools, .score-btn { display: none !important; }
+      .score-btn.active { display: inline-flex !important; background: #e2e8f0 !important; color: #000 !important; border: 2px solid #000 !important; }
+      .score-badge, .score-text { color: #000 !important; }
+      #moodCanvas { border-style: solid; }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <header>
-      <h1>🌿 Рефлексія уроку</h1>
-      <p class="subtitle">Здоров'я, безпека та добробут</p>
-    </header>
+    <span class="decor d1">📚</span>
+    <span class="decor d2">🎯</span>
+    <span class="decor d3">💡</span>
 
-    <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+    <header>🎨 Моя рефлексія після уроку</header>
 
-    <div id="steps">
-      <!-- Step 1 -->
-      <div class="step active" data-step="0">
-        <div class="step-badge"><span>🌤️</span> Крок 1 з 4</div>
-        <p class="question">Як ти почуваєшся зараз? (енергія, настрій, самопочуття)</p>
-        <div class="input-group">
-          <input type="range" id="energy" min="1" max="10" value="5">
-          <div class="range-labels"><span>Втомлений/на 😴</span><span>Повний/на сил 💪</span></div>
+    <!-- Mood Drawing -->
+    <section class="mood-section">
+      <h3>🖌️ Намалюй свій настрій після уроку</h3>
+      <canvas id="moodCanvas"></canvas>
+      <div class="canvas-tools">
+        <div class="color-picker">
+          <span>🎨</span>
+          <button class="color-swatch active" style="background:#3b82f6" data-color="#3b82f6" title="Синій"></button>
+          <button class="color-swatch" style="background:#ef4444" data-color="#ef4444" title="Червоний"></button>
+          <button class="color-swatch" style="background:#22c55e" data-color="#22c55e" title="Зелений"></button>
+          <button class="color-swatch" style="background:#eab308" data-color="#eab308" title="Жовтий"></button>
+          <button class="color-swatch" style="background:#8b5cf6" data-color="#8b5cf6" title="Фіолетовий"></button>
+          <button class="color-swatch" style="background:#f97316" data-color="#f97316" title="Помаранчевий"></button>
+          <button class="color-swatch" style="background:#ec4899" data-color="#ec4899" title="Рожевий"></button>
+          <button class="color-swatch" style="background:#111827" data-color="#111827" title="Чорний"></button>
         </div>
+        <button class="action-btn" id="clearBtn">🗑️ Очистити</button>
+        <button class="action-btn secondary" id="printBtn">🖨️ Друк / PDF</button>
+      </div>
+    </section>
+
+    <!-- Self Assessment 1-12 -->
+    <section class="self-assessment">
+      <h3>📊 Самооцінювання уроку (1–12 балів)</h3>
+      <div class="score-grid" id="scoreGrid"></div>
+      <div class="score-display">
+        <div class="score-badge" id="scoreBadge">?</div>
+        <span class="score-text" id="scoreText">Обери бал від 1 до 12</span>
+      </div>
+    </section>
+
+    <!-- Reflection Blocks -->
+    <section class="reflection-grid">
+      <div class="card green">
+        <div class="card-icon">✨</div>
+        <h2>🟢 Мої успіхи</h2>
+        <textarea placeholder="Зафіксуй, що вийшло добре. Що ти зрозумів/зрозуміла без підказок?"></textarea>
       </div>
 
-      <!-- Step 2 -->
-      <div class="step" data-step="1">
-        <div class="step-badge"><span>📖</span> Крок 2 з 4</div>
-        <p class="question">Що найбільше запам'яталося тобі з уроку?</p>
-        <textarea id="memory" placeholder="Наприклад: як правильно діяти під час тривоги, принципи здорового сну, як розпізнати стрес..."></textarea>
+      <div class="card yellow">
+        <div class="card-icon">🔄</div>
+        <h2>🟡 Потребує повторення</h2>
+        <textarea placeholder="Що варто повторити самостійно? Де виникли сумніви?"></textarea>
       </div>
 
-      <!-- Step 3 -->
-      <div class="step" data-step="2">
-        <div class="step-badge"><span>🔗</span> Крок 3 з 4</div>
-        <p class="question">Наскільки ця тема стосується твого повсякденного життя?</p>
-        <div class="options" id="relevance">
-          <button class="option-btn" data-value="Дуже близько – вже використовую ці знання">🟢 Дуже близько – вже використовую ці знання</button>
-          <button class="option-btn" data-value="Частково – щось корисне, але треба практикувати">🟡 Частково – щось корисне, але треба практикувати</button>
-          <button class="option-btn" data-value="Поки не зовсім зрозуміло, як застосувати">🔴 Поки не зовсім зрозуміло, як застосувати</button>
-        </div>
+      <div class="card red">
+        <div class="card-icon">💬</div>
+        <h2>🔴 Блокуючі моменти</h2>
+        <textarea placeholder="Що заважало рухатись далі? Що обов'язково обговорити з викладачем?"></textarea>
       </div>
+    </section>
 
-      <!-- Step 4 -->
-      <div class="step" data-step="3">
-        <div class="step-badge"><span>🎯</span> Крок 4 з 4</div>
-        <p class="question">Яку ОДНУ зміну щодо здоров'я чи безпеки ти готовий/а впровадити вже цього тижня?</p>
-        <textarea id="commitment" placeholder="Наприклад: лягати спати до 23:00, перевіряти вміст аптечки, робити 10-хв перерви від екранів..."></textarea>
-      </div>
-
-      <!-- Step 5 -->
-      <div class="step summary-step" data-step="4">
-        <div class="step-badge"><span>✨</span> Підсумок</div>
-        <p class="question">Твоя рефлексія готова!</p>
-        <div class="summary" id="summary-text"></div>
-        <div class="actions">
-          <button class="btn-action" onclick="window.print()">🖨️ Роздрукувати / PDF</button>
-          <button class="btn-action" onclick="copySummary()">📋 Скопіювати текст</button>
-          <button class="btn-action" onclick="resetForm()">🔄 Пройти знову</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="nav" id="nav">
-      <button id="prev-btn">← Назад</button>
-      <button id="next-btn">Далі →</button>
-    </div>
-    <p class="disclaimer">🔒 Дані залишаються лише у твоєму браузері. Нікуди не відправляються.</p>
+    <footer>
+      💡 Натисни <b>🖨️ Друк / PDF</b>, щоб зберегти заповнену рефлексію. Малюнок та обраний бал відображатимуться у фінальній версії.
+    </footer>
   </div>
 
   <script>
-    let currentStep = 0;
-    const steps = document.querySelectorAll('.step');
-    const progress = document.getElementById('progress');
-    const prevBtn = document.getElementById('prev-btn');
-    const nextBtn = document.getElementById('next-btn');
-    const nav = document.getElementById('nav');
-    const answers = {};
+    // --- Canvas Setup ---
+    const canvas = document.getElementById('moodCanvas');
+    const ctx = canvas.getContext('2d');
+    let isDrawing = false;
+    let currentColor = '#3b82f6';
 
-    function updateUI() {
-      steps.forEach((s, i) => s.classList.toggle('active', i === currentStep));
-      progress.style.width = `${((currentStep) / (steps.length - 1)) * 100}%`;
-      prevBtn.disabled = currentStep === 0;
-      nextBtn.textContent = currentStep === steps.length - 2 ? 'Завершити ✅' : 'Далі →';
-      nav.style.display = currentStep === steps.length - 1 ? 'none' : 'flex';
-      if (currentStep === steps.length - 1) generateSummary();
+    function setupCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      canvas.style.width = rect.width + 'px';
+      canvas.style.height = rect.height + 'px';
+      ctx.scale(dpr, dpr);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = currentColor;
     }
+    setupCanvas();
+    window.addEventListener('resize', setupCanvas);
 
-    prevBtn.addEventListener('click', () => { if (currentStep > 0) { currentStep--; updateUI(); } });
-    nextBtn.addEventListener('click', () => {
-      if (currentStep < steps.length - 1) { currentStep++; updateUI(); }
-    });
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const touch = e.touches ? e.touches[0] : e;
+      return { x: touch.clientX - rect.left, y: touch.clientY - rect.top };
+    }
+    function startDraw(e) {
+      if (e.type === 'touchstart') e.preventDefault();
+      isDrawing = true;
+      const p = getPos(e);
+      ctx.beginPath(); ctx.moveTo(p.x, p.y);
+    }
+    function draw(e) {
+      if (!isDrawing) return;
+      e.preventDefault();
+      const p = getPos(e);
+      ctx.lineTo(p.x, p.y); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(p.x, p.y);
+    }
+    function endDraw() { isDrawing = false; }
 
-    document.addEventListener('input', (e) => {
-      if (e.target.type === 'range') answers[e.target.id] = e.target.value;
-      if (e.target.tagName === 'TEXTAREA') answers[e.target.id] = e.target.value;
-    });
+    canvas.addEventListener('mousedown', startDraw);
+    canvas.addEventListener('mouseup', endDraw);
+    canvas.addEventListener('mousemove', draw);
+    canvas.addEventListener('touchstart', startDraw, {passive: false});
+    canvas.addEventListener('touchend', endDraw);
+    canvas.addEventListener('touchmove', draw, {passive: false});
 
-    document.querySelectorAll('.option-btn').forEach(btn => {
+    // --- Color Palette ---
+    document.querySelectorAll('.color-swatch').forEach(btn => {
       btn.addEventListener('click', () => {
-        const parent = btn.parentElement;
-        parent.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
-        btn.classList.add('selected');
-        answers[parent.id] = btn.dataset.value;
+        currentColor = btn.dataset.color;
+        ctx.strokeStyle = currentColor;
+        document.querySelectorAll('.color-swatch').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
       });
     });
 
-    function generateSummary() {
-      const summaryEl = document.getElementById('summary-text');
-      const lines = [
-        `🌡️ Рівень енергії: ${answers.energy || '5'}/10`,
-        `📚 Що запам'яталося: ${answers.memory || '—'}`,
-        `🔗 Зв'язок із життям: ${answers.relevance || '—'}`,
-        `🎯 Особистий крок: ${answers.commitment || '—'}`,
-        `📅 Дата: ${new Date().toLocaleDateString('uk-UA')}`
-      ];
-      summaryEl.textContent = lines.join('\n\n');
+    document.getElementById('clearBtn').addEventListener('click', setupCanvas);
+
+    // --- Self Assessment 1-12 ---
+    const scoreGrid = document.getElementById('scoreGrid');
+    const scoreBadge = document.getElementById('scoreBadge');
+    const scoreText = document.getElementById('scoreText');
+
+    const feedback = {
+      low:      { emoji: '📉', text: 'Потрібно більше практики. Це нормально! 🌱', cls: 'low' },
+      mid:      { emoji: '📊', text: 'Середній рівень. Є прогрес, продовжуй! 💪', cls: 'mid' },
+      high:     { emoji: '🚀', text: 'Добре! Майже все зрозуміло, так тримати! ✨', cls: 'high' },
+      perfect:  { emoji: '🌟', text: 'Відмінно! Повне розуміння теми! 🏆', cls: 'high' }
+    };
+
+    function getScoreCategory(score) {
+      if (score <= 4) return feedback.low;
+      if (score <= 7) return feedback.mid;
+      if (score <= 10) return feedback.high;
+      return feedback.perfect;
     }
 
-    window.copySummary = () => {
-      const text = document.getElementById('summary-text').textContent;
-      navigator.clipboard.writeText(text).then(() => alert('✅ Скопійовано у буфер обміну!'));
-    };
+    for (let i = 1; i <= 12; i++) {
+      const btn = document.createElement('button');
+      btn.className = 'score-btn';
+      btn.textContent = i;
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.score-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = getScoreCategory(i);
+        scoreBadge.textContent = i;
+        scoreBadge.className = 'score-badge ' + cat.cls;
+        scoreText.textContent = cat.text;
+      });
+      scoreGrid.appendChild(btn);
+    }
 
-    window.resetForm = () => {
-      document.querySelectorAll('input, textarea').forEach(i => i.value = '');
-      document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
-      for (let key in answers) delete answers[key];
-      currentStep = 0;
-      updateUI();
-    };
-
-    updateUI();
+    // --- Print ---
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
   </script>
 </body>
 </html>
